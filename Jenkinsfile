@@ -56,4 +56,29 @@ pipeline {
             echo 'ERROR: Jenkins pipeline failed!'
         }
     }
+
+
+
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('H/1 * * * *')
+    }
+
+    stages {
+        stage('Git Checkout') {
+            steps {
+                git branch: 'develop',
+                    url: 'https://github.com/BiswajitDevops/https://github.com/BiswajitDevops/Jenkins-Assignment-1.git'
+            }
+        }
+
+        stage('Verify Files') {
+            steps {
+                bat 'dir'
+            }
+        }
+    }
+}
 }
