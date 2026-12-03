@@ -1,0 +1,2 @@
+This is my Jenkins Assignment 1.
+Testing Git develop branch integration.
